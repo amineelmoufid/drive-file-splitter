@@ -43,7 +43,7 @@ NOTEBOOKS = {
         'keywords': ['finance', 'fin']
     },
     'Econometry': {
-        'id': '8f43b375-dd8b-4ab1-b2b8-879f99600d60',
+        'id': '413d5a81-9452-4f07-a9df-7b96ea795b2f',
         'keywords': ['econometrie', 'econometry', 'econo', 'eco']
     },
     'Marche': {
