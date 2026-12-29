@@ -124,12 +124,12 @@ def list_folder_files(service, folder_id):
     return files
 
 def classify_file(filename):
-    """Classify a filename into its target notebook using prioritized keyword regex."""
+    """Classify a filename into its target notebook using word-start keyword regex."""
     lower = filename.lower()
     for nb_name, data in NOTEBOOKS.items():
         for kw in data['keywords']:
-            pattern = r'(?:\b|_)' + re.escape(kw) + r'(?:\b|_|\d|\s)'
-            if re.search(pattern, lower) or kw in lower:
+            pattern = r'(?:^|[^a-z])' + re.escape(kw)
+            if re.search(pattern, lower):
                 return nb_name, data['id']
     return None, None
 

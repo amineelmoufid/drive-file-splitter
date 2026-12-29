@@ -68,11 +68,11 @@ def parse_audio_file(name):
             lesson_num = None
             sub_idx = 0
 
-    # 3. Match subject category
+    # 3. Match subject category (word-start boundary so 'eco' doesn't match 'recording')
     clean_subj = raw_subj.lower()
     matched_class = None
     for c_name, info in NOTEBOOKS.items():
-        if any(kw in clean_subj for kw in info['keywords']):
+        if any(re.search(r'(?:^|[^a-z])' + re.escape(kw), clean_subj) for kw in info['keywords']):
             matched_class = c_name
             break
 
